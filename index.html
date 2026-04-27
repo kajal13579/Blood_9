@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blood Donation Registration</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #f1f8ff); /* soft blue */
+    margin: 0;
+}
+
+.container {
+    width: 380px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #64b5f6;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #42a5f5; /* soft blue button */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e88e5;
+}
+
+.success {
+    display: none;
+    text-align: center;
+    color: green;
+    margin-top: 10px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h2>💉 Blood Donation Form</h2>
+
+<form id="form">
+
+<input type="text" placeholder="Full Name" required>
+<input type="text" placeholder="Address" required>
+<input type="text" placeholder="City" required>
+
+<select required>
+<option value="">Select Blood Group</option>
+<option>A+</option>
+<option>B+</option>
+<option>O+</option>
+<option>AB+</option>
+<option>A-</option>
+<option>B-</option>
+<option>O-</option>
+<option>AB-</option>
+</select>
+
+<input type="number" placeholder="Age" required>
+
+<select required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<textarea placeholder="Medical History (optional)"></textarea>
+
+<button type="submit">Register</button>
+
+</form>
+
+<p class="success" id="msg">✅ You registered successfully!</p>
+
+</div>
+
+<script>
+document.getElementById("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("msg").style.display = "block";
+    this.reset();
+});
+</script>
+
+</body>
+</html>
